@@ -35,7 +35,11 @@ export const getDatabaseConfig = (
   // ⚠️ NUNCA true — las migraciones son la fuente de verdad del esquema
   synchronize: false,
 
-  extra: { connectionLimit: 10 },
+  // En serverless (Vercel) cada función tiene su propio proceso;
+  // un pool pequeño evita saturar las conexiones de MySQL.
+  extra: {
+    connectionLimit: process.env.VERCEL ? 3 : 10,
+  },
 
   // Solo loguea SQL en desarrollo
   logging:

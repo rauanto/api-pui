@@ -10,6 +10,7 @@ import { BusquedaModule } from './busqueda/busqueda.module';
 import { PuiModule } from './pui/pui.module';
 import { AuditModule } from './audit/audit.module';
 import { CoincidenciasModule } from './coincidencias/coincidencias.module';
+import { CronsModule } from './crons/crons.module';
 
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { AuditInterceptor } from './common/interceptors/audit.interceptor';
@@ -38,6 +39,7 @@ import { getDatabaseConfig } from './config/database.config';
     PuiModule,
     AuditModule,
     CoincidenciasModule,
+    CronsModule,
   ],
   providers: [
     {

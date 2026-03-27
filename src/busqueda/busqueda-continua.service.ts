@@ -62,6 +62,25 @@ export class BusquedaContinuaService {
   }
 
   /**
+   * Ejecuta la búsqueda continua para TODOS los reportes activos con
+   * búsqueda histórica completada. Invocado desde el endpoint HTTP que
+   * Vercel Cron llama cada hora (reemplaza @Cron en entornos serverless).
+   */
+  async procesarReportesActivos(): Promise<void> {
+    const reportes = await this.reporteRepo.find({
+      where: { estado: 'activo', busquedaHistoricaCompletada: true },
+    });
+
+    this.logger.log(
+      `[Fase 3 Cron] Procesando ${reportes.length} reportes activos`,
+    );
+
+    for (const reporte of reportes) {
+      await this.ejecutarBusquedaContinua(reporte.id);
+    }
+  }
+
+  /**
    * Lógica ejecutada en cada iteración del cron.
    * Busca registros NUEVOS o MODIFICADOS desde la última ejecución.
    */
