@@ -34,8 +34,6 @@ async function bootstrap() {
   );
 
   // CORS — solo dominios autorizados
-
-
   // Validación global de DTOs
   app.useGlobalPipes(
     new ValidationPipe({
@@ -48,8 +46,6 @@ async function bootstrap() {
   // Sin stacktraces expuestos al cliente
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  // Ocultar framework
-  app.getHttpAdapter().getInstance().disable('x-powered-by');
 
   // ── Swagger (solo en desarrollo / staging) ────────────────────────
   if (process.env.NODE_ENV !== 'production') {
