@@ -23,7 +23,7 @@ const OK_SCHEMA = (message: string) => ({
 @Controller()
 @UseGuards(ThrottlerGuard, JwtInstGuard)
 export class ReportesController {
-  constructor(private readonly reportesService: ReportesService) {}
+  constructor(private readonly reportesService: ReportesService) { }
 
   /**
    * POST /activar-reporte
